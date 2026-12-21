@@ -1,22 +1,30 @@
-<div>
+<div class="mb-4">
     <label for="title">Title</label>
-    <input type="text" id="title" wire:model="title">
+    <input type="text" 
+        @class([
+            'input w-full',
+            'input-error' => $errors->has('title')
+        ])
+        id="title" 
+        wire:model="title"
+        >
     @error('title') 
-        <span>{{ $message }}</span> 
+        <span class="text-sm text-error">{{ $message }}</span> 
     @enderror
 </div>
-<div>
+<div class="mb-4">
     <label for="description">Description</label>
-    <textarea id="description" wire:model="description"></textarea>
+    <textarea class="textarea w-full" id="description" wire:model="description"></textarea>
     @error('description') 
-        <span>{{ $message }}</span> 
+        <span class="text-sm text-error">{{ $message }}</span> 
     @enderror
 </div>
-<div>
-    <label for="completed">Completed</label>
+<div class="mb-4">
+    
     <input type="hidden" wire:model="completed" value="0">
-    <input type="checkbox" id="completed" wire:model="completed">
+    <input type="checkbox" class="checkbox checkbox-primary" id="completed" wire:model="completed">
+    <label for="completed">Completed</label>
     @error('completed') 
-        <span>{{ $message }}</span> 
+        <span class="text-sm text-error">{{ $message }}</span> 
     @enderror
 </div>

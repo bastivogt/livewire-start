@@ -1,5 +1,9 @@
 @import 'tailwindcss';
-@plugin "@tailwindcss/forms";
+/* @plugin "@tailwindcss/forms"; */
+/* daisyui */
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark;
+}
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -11,17 +15,32 @@
 
 @layer base {
     h1 {
-        @apply text-2xl font-bold mb-4;
+        @apply text-4xl font-extrabold tracking-tight text-base-content mb-4;
     }
+    h2 {
+        @apply text-3xl font-bold tracking-tight text-base-content mb-3;
+    }
+    h3 {
+        @apply text-2xl font-semibold text-base-content mb-2;
+    }
+    h4 {
+        @apply text-xl font-semibold text-base-content mb-2;
+    }
+/*     h1 {
+        @apply text-2xl font-bold mb-4;
+    } */
     
-  button {
+/*   button {
     @apply rounded-md bg-gray-200 px-3 py-1.5 text-gray-800 hover:bg-gray-300;
-  }
+  } */
 }
 
 
 @layer components {
-    .link {
+/*     .link {
         @apply text-blue-600 hover:text-blue-800 underline
-    }
+    } */
 }
+
+
+

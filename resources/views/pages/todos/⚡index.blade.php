@@ -2,8 +2,9 @@
 
 use Livewire\Component;
 use App\Models\Todo;
+use Livewire\Attributes\Title;
 
-new class extends Component
+new #[Title('Todos')] class extends Component
 {
     public $todos;
 
@@ -34,22 +35,9 @@ new class extends Component
 };
 ?>
 
-<div>
-    @if(session()->has('message'))
-    <div
-        wire:key="message-{{ \Illuminate\Support\Str::uuid() }}"
-        x-data="{ visible: true }"
-        x-init="setTimeout(() => visible = false, 3000)"
-        x-show="visible"
-        x-transition
-        role="status"
-        class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative"
-    >
-        {{ session('message') }}
-    </div>
-    @endif
+<x-base-layout> 
     <h1>Todos</h1>
-    <a class="link" href="{{ route('todos.create') }}">Create Todo</a>
+    <a class="btn btn-primary" href="{{ route('todos.create') }}">Create Todo</a>
     @if(!$todos->isEmpty())
         <ul>
             @foreach($todos as $todo)
@@ -67,4 +55,4 @@ new class extends Component
         <p>No todos found.</p>
     @endif
 
-</div>
+</x-base-layout>

@@ -34,15 +34,20 @@ new class extends Component
         session()->flash('message', 'Todo updated successfully.');
         return $this->redirectRoute('todos.index');
     }
+
+    public function render()
+    {
+        return $this->view()->title($this->todo->title);
+    }
 };
 ?>
 
-<div>
+<x-base-layout>
     <h1>Update Todo</h1>
     <form wire:submit.prevent="submit">
         <x-todo-form-fields />
-        <button type="submit">Update Todo</button>
+        <button type="submit" class="btn btn-primary">Update Todo</button>
     </form>
     <a class="link" href="{{ route('todos.index') }}">Back to Todos</a>
 
-</div>
+</x-base-layout>

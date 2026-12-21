@@ -24,6 +24,6 @@
         "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
     },
     "devDependencies": {
-        "@tailwindcss/forms": "^0.5.11"
+        "daisyui": "^5.8.3"
     }
 }

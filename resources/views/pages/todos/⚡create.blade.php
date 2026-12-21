@@ -2,8 +2,9 @@
 
 use Livewire\Component;
 use App\Models\Todo;
+use Livewire\Attributes\Title;
 
-new class extends Component
+new #[Title("Create Todo")] class extends Component
 {
     public $title;
     public $description;
@@ -28,11 +29,11 @@ new class extends Component
 };
 ?>
 
-<div>
+<x-base-layout>
     <h1>Create Todo</h1>
     <form wire:submit.prevent="submit">
         <x-todo-form-fields />
-        <button type="submit">Create Todo</button>
+        <button class="btn btn-primary" type="submit">Create Todo</button>
     </form>
 
-</div>
+</x-base-layout>
