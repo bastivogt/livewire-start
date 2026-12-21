@@ -21,7 +21,7 @@
 </div>
 <div class="mb-4">
     
-    <input type="hidden" wire:model="completed" value="0">
+    {{-- <input type="hidden" wire:model="completed" value="0"> --}}
     <input type="checkbox" class="checkbox checkbox-primary" id="completed" wire:model="completed">
     <label for="completed">Completed</label>
     @error('completed') 

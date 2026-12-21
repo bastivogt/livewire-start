@@ -4,8 +4,14 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
 
+Route::livewire('/auth/login', 'pages::auth.login')->name('auth.login');
+Route::livewire('/auth/register', 'pages::auth.register')->name('auth.register');
 
-Route::livewire('/todos', 'pages::todos.index')->name('todos.index');
-Route::livewire('/todos/create', 'pages::todos.create')->name('todos.create');
-Route::livewire('/todos/update/{todo}', 'pages::todos.update')->name('todos.update');
+Route::middleware('auth')->group(function () {
+    Route::livewire('/todos', 'pages::todos.index')->name('todos.index');
+    Route::livewire('/todos/create', 'pages::todos.create')->name('todos.create');
+    Route::livewire('/todos/update/{todo}', 'pages::todos.update')->name('todos.update');
+}); 
+
+
    

@@ -26,13 +26,19 @@ new class extends Component
             'completed' => 'boolean',
         ]);
 
-        $this->todo->update([
+        // $this->todo->update([
+        //     'title' => $this->title,
+        //     'description' => $this->description,
+        //     'completed' => $this->completed,
+        // ]);
+
+        auth()->user()->todos()->where('id', $this->todo->id)->update([
             'title' => $this->title,
             'description' => $this->description,
             'completed' => $this->completed,
         ]);
-        session()->flash('message', 'Todo updated successfully.');
-        return $this->redirectRoute('todos.index');
+        session()->flash('success', 'Todo updated successfully.');
+        return $this->redirectRoute('todos.index', navigate: true);
     }
 
     public function render()
@@ -41,13 +47,15 @@ new class extends Component
     }
 };
 ?>
+    
+<livewire:live-layout>
+    <x-card title="Update Todo" class="mb-4">
+        <form wire:submit.prevent="submit">
+            <x-todo-form-fields />
+            <button type="submit" class="btn btn-primary">Update Todo</button>
+        </form>
+    </x-card>
+    <a class="link" href="{{ route('todos.index') }}" wire:navigate>Back to Todos</a>
 
-<x-base-layout>
-    <h1>Update Todo</h1>
-    <form wire:submit.prevent="submit">
-        <x-todo-form-fields />
-        <button type="submit" class="btn btn-primary">Update Todo</button>
-    </form>
-    <a class="link" href="{{ route('todos.index') }}">Back to Todos</a>
 
-</x-base-layout>
+</livewire:live-layout>

@@ -18,22 +18,30 @@ new #[Title("Create Todo")] class extends Component
             'completed' => 'boolean',
         ]);
 
-        Todo::create([
+        // Todo::create([
+        //     'title' => $this->title,
+        //     'description' => $this->description,
+        //     'completed' => $this->completed,
+        // ]);
+        auth()->user()->todos()->create([
             'title' => $this->title,
             'description' => $this->description,
             'completed' => $this->completed,
         ]);
-        session()->flash('message', 'Todo created successfully.');
-        return $this->redirectRoute('todos.index');
+        session()->flash('success', 'Todo created successfully.');
+        return $this->redirectRoute('todos.index', navigate: true);
     }
 };
 ?>
 
-<x-base-layout>
-    <h1>Create Todo</h1>
-    <form wire:submit.prevent="submit">
-        <x-todo-form-fields />
-        <button class="btn btn-primary" type="submit">Create Todo</button>
-    </form>
+<livewire:live-layout>
+    <x-card title="Create Todo" class="mb-4">
+        <form wire:submit.prevent="submit">
+            <x-todo-form-fields />
+            <button class="btn btn-primary" type="submit">Create Todo</button>
+        </form>
+    </x-card>
+    <a class="link" href="{{ route('todos.index') }}" wire:navigate>Back to Todos</a>
 
-</x-base-layout>
+
+</livewire:live-layout>
