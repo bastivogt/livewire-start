@@ -2,7 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome')->name('home');
+//Route::view('/', 'welcome')->name('home');
+Route::get('/', function () {
+    return redirect()->route('todos.index');
+})->name('home');
 
 Route::livewire('/auth/login', 'pages::auth.login')->name('auth.login');
 Route::livewire('/auth/register', 'pages::auth.register')->name('auth.register');

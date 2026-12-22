@@ -29,7 +29,7 @@ new #[Title("Register")] class extends Component
 ?>
 
 <livewire:live-layout>
-    <x-card title="Register" class="max-w-sm">
+    <x-card title="Register" class="max-w-md mb-4">
         <form wire:submit.prevent="register">
             <div class="mb-4">
                 <label for="name">Name</label>
@@ -46,4 +46,7 @@ new #[Title("Register")] class extends Component
             <button class="btn btn-primary" type="submit">Register</button>
         </form>
     </x-card>
+    <div class="max-w-md mx-auto">
+        <a href="{{ route('auth.login') }}" class="link">Already have an account? Login</a>
+    </div>
 </livewire:live-layout>

@@ -56,6 +56,4 @@ new class extends Component
         </form>
     </x-card>
     <a class="link" href="{{ route('todos.index') }}" wire:navigate>Back to Todos</a>
-
-
 </livewire:live-layout>
