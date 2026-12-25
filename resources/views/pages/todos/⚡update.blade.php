@@ -37,7 +37,8 @@ new class extends Component
             'description' => $this->description,
             'completed' => $this->completed,
         ]);
-        session()->flash('success', 'Todo updated successfully.');
+        //$this->dispatch('flash-message', message: ['type' => 'success', 'text' => 'Todo updated successfully.']);
+        $this->dispatch('flash-message', message: ['type' => 'success', 'text' => 'Todo updated successfully.']);
         return $this->redirectRoute('todos.index', navigate: true);
     }
 
@@ -47,13 +48,14 @@ new class extends Component
     }
 };
 ?>
-    
-<livewire:live-layout>
-    <x-card title="Update Todo" class="mb-4">
-        <form wire:submit.prevent="submit">
-            <x-todo-form-fields />
-            <button type="submit" class="btn btn-primary">Update Todo</button>
-        </form>
-    </x-card>
-    <a class="link" href="{{ route('todos.index') }}" wire:navigate>Back to Todos</a>
-</livewire:live-layout>
+<div>  
+    <x-layouts.base-layout>
+        <x-card title="Update Todo" class="mb-4">
+            <form wire:submit.prevent="submit">
+                <x-todos.todo-form-fields />
+                <button type="submit" class="btn btn-primary">Update Todo</button>
+            </form>
+        </x-card>
+        <a class="link" href="{{ route('todos.index') }}" wire:navigate>Back to Todos</a>
+    </x-layouts.base-layout>
+</div>

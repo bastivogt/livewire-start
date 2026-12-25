@@ -14,6 +14,7 @@ Route::middleware('auth')->group(function () {
     Route::livewire('/todos', 'pages::todos.index')->name('todos.index');
     Route::livewire('/todos/create', 'pages::todos.create')->name('todos.create');
     Route::livewire('/todos/update/{todo}', 'pages::todos.update')->name('todos.update');
+    Route::livewire('/todos/show/{todo}', 'pages::todos.show')->name('todos.show');
 }); 
 
 

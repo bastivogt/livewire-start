@@ -13,12 +13,13 @@ new class extends Component
 };
 ?>
 
-<div class="navbar bg-base-300 shadow-sm">
-  <div class="flex-1">
+<div class="navbar bg-base-300 shadow-sm items-center">
+  <div class="flex flex-1 items-center">
     <a class="btn btn-ghost text-xl" href="{{ route('todos.index') }}" wire:navigate>daisyUI</a>
   </div>
   <div class="flex-none">
-    <ul class="menu menu-horizontal px-1">
+    <ul class="menu menu-horizontal items-center px-1">
+        <li class="flex items-center"><livewire:theme-switcher /></li>
         @guest
             <li><a href="{{ route('auth.login') }}" wire:navigate>Login</a></li>    
         @endguest

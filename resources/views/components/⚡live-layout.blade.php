@@ -1,10 +1,18 @@
 <?php
 
 use Livewire\Component;
+use Livewire\Attributes\On;
 
 new class extends Component
 {
-    //
+
+    #[On('flash-refresh')]
+    public function flashRefresh(string $message): void
+    {
+        //dd("flash-refresh received with message: $message");
+        session()->flash('success', $message);
+    }
+
 };
 ?>
 

@@ -3,14 +3,17 @@
 use Livewire\Component;
 use App\Models\Todo;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\On;
+
 
 new #[Title('Todos')] class extends Component
 {
+
     public $todos;
 
     public function mount()
     {
-        $this->todos = $this->allTodos();
+        $this->refreshTodos();
     }
 
     
@@ -21,40 +24,30 @@ new #[Title('Todos')] class extends Component
         //return Todo::orderBy('completed', 'asc')->orderBy('created_at', 'desc')->get();
     }
 
-    public function delete(Todo $todo)
+    #[On('todo-changed')]
+    public function refreshTodos()
     {
-        $todo->delete();
         $this->todos = $this->allTodos();
-        session()->now('success', 'Todo deleted successfully.');
+        //$this->dispatch('refresh-flash')->to('live-layout');
+
     }
 
-    public function toggleCompleted(Todo $todo)
-    {
-        $todo->update(['completed' => !$todo->completed]);
-        $this->todos = $this->allTodos();
-        session()->now('success', 'Todo status updated successfully.');
-    }
 };
 ?>
 
-<livewire:live-layout> 
-    <h1>Todos</h1>
-    <a class="btn btn-primary" href="{{ route('todos.create') }}" wire:navigate>Create Todo</a>
-    @if(!$todos->isEmpty())
-        <ul>
-            @foreach($todos as $todo)
-                <li wire:key="todo-{{ $todo->id }}">
-                    {{ $todo->title }} - {{ $todo->description }} - {{ $todo->completed ? 'Completed' : 'Not Completed' }}
-                    <a class="link" href="{{ route('todos.update', $todo->id) }}" wire:navigate>Edit</a>
-                    <a class="link" wire:click.prevent="delete({{ $todo->id }})" wire:confirm="Are you sure you want to delete this todo?" href="#">Delete</a>
-                    <a class="link" wire:click.prevent="toggleCompleted({{ $todo->id }})" href="#">
-                        {{ $todo->completed ? 'Mark as Not Completed' : 'Mark as Completed' }}
-                    </a>
-                </li>
-            @endforeach
-        </ul>
-    @else
-        <p>No todos found.</p>
-    @endif
+<div>
+    <x-layouts.base-layout> 
+        <a class="btn btn-success mb-10 btn-xl" href="{{ route('todos.create') }}" wire:navigate>Create Todo</a>
+        <h1>Todos</h1>
+        @if(!$todos->isEmpty())
+            <ul>
+                @foreach($todos as $todo)
+                    <livewire:todos.todo-item :todo="$todo" wire:key="todo-{{ $todo->id }}" class="mb-4" />
+                @endforeach
+            </ul>
+        @else
+            <p>No todos found.</p>
+        @endif
 
-</livewire:live-layout>
+    </x-layouts.base-layout>
+</div>
