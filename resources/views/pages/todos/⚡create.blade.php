@@ -33,7 +33,7 @@ new #[Title("Create Todo")] class extends Component
             'completed' => $this->completed,
         ]);
         //session()->flash('success', 'Todo created successfully.');
-        $this->flashMessage('success', 'Todo created successfully.', true);
+        $this->flashMessage('success', __('Todo created successfully.'), redirect: true);
         return $this->redirectRoute('todos.index', navigate: true);
     }
 };
@@ -41,13 +41,13 @@ new #[Title("Create Todo")] class extends Component
 
 <div>
     <x-layouts.base-layout>
-        <x-card title="Create Todo" class="mb-4">
+        <x-card title="{{ __('Create Todo') }}" class="mb-4">
             <form wire:submit.prevent="submit">
                 <x-todos.todo-form-fields />
-                <button class="btn btn-primary" type="submit">Create Todo</button>
+                <button class="btn btn-primary" type="submit">{{ __('Create Todo') }}</button>
             </form>
         </x-card>
-        <a class="link" href="{{ route('todos.index') }}" wire:navigate>Back to Todos</a>
+        <a class="link" href="{{ route('todos.index') }}" wire:navigate>{{ __('Back to Todos') }}</a>
 
     </x-layouts.base-layout>
 </div>

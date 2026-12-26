@@ -2,6 +2,8 @@
 
 use Livewire\Component;
 use Livewire\Attributes\Title;
+use App\Concerns\InteractsWithFlashMessages;
+
 new #[Title("Register")] class extends Component
 {
     public string $name;
@@ -22,31 +24,31 @@ new #[Title("Register")] class extends Component
             'password' => bcrypt($this->password),
         ]);
 
-        session()->flash('success', 'Registration successful.');
+        $this->flashMessage('success', __('Registration successful.'), redirect: true);
         return redirectRoute('auth.login', navigate: true);
     }
 };
 ?>
 
-<livewire:live-layout>
-    <x-card title="Register" class="max-w-md mb-4">
+<x-layouts.base-layout>
+    <x-card title="{{ __('Register') }}" class="max-w-md mb-4">
         <form wire:submit.prevent="register">
             <div class="mb-4">
-                <label for="name">Name</label>
+                <label for="name">{{ __('Name') }}</label>
                 <input type="text" class="input w-full" id="name" wire:model="name" required>
             </div>
             <div class="mb-4">
-                <label for="email">Email</label>
+                <label for="email">{{ __('Email') }}</label>
                 <input type="email" class="input w-full" id="email" wire:model="email" required>
             </div>
             <div class="mb-4">
-                <label for="password">Password</label>
+                <label for="password">{{ __('Password') }}</label>
                 <input type="password" class="input w-full" id="password" wire:model="password" required>
             </div>
-            <button class="btn btn-primary" type="submit">Register</button>
+            <button class="btn btn-primary" type="submit">{{ __('Register') }}</button>
         </form>
     </x-card>
     <div class="max-w-md mx-auto">
-        <a href="{{ route('auth.login') }}" class="link">Already have an account? Login</a>
+        <a href="{{ route('auth.login') }}" class="link">{{ __('Already have an account? Login') }}</a>
     </div>
-</livewire:live-layout>
+</x-layouts.base-layout>

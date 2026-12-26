@@ -18,22 +18,16 @@ new class extends Component
     {
         $this->todo->completed = !$this->todo->completed;
         $this->todo->save();
-        //session()->flash('success', 'Todo status updated successfully.');
         $this->flashMessage('success', 'Todo status updated successfully.');
         $this->dispatch('todo-changed');
-        //$this->dispatch('flash-refresh', message: 'Todo status updated successfully.')->to('live-layout');
-        //$this->dispatch('flash-message', message: ['type' => 'success', 'text' => 'Todo status updated successfully.'])->to('flash-message');
     }
 
 
     public function delete()
     {
         $this->todo->delete();
-        //session()->flash('success', 'Todo deleted successfully.');
         $this->flashMessage('success', 'Todo deleted successfully.');
         $this->dispatch('todo-changed');
-        //$this->dispatch('flash-refresh', message: 'Todo deleted successfully.')->to('live-layout');
-        //$this->dispatch('flash-message', message: ['type' => 'success', 'text' => 'Todo deleted successfully.'])->to('flash-message');
     }
 };
 ?>
@@ -45,13 +39,13 @@ new class extends Component
             <h2 class="card-title">{{ $todo->title }}</h2>
             <p class="card-text">{{ $todo->description }}</p>
             <div class="card-actions justify-end">
-                <a class="btn btn-secondary" href="{{ route('todos.show', $todo->id) }}" wire:navigate>View</a>
-                <a class="btn btn-primary" href="{{ route('todos.update', $todo->id) }}" wire:navigate>Edit</a>
+                <a class="btn btn-secondary" href="{{ route('todos.show', $todo->id) }}" wire:navigate>{{ __('View') }}</a>
+                <a class="btn btn-primary" href="{{ route('todos.update', $todo->id) }}" wire:navigate>{{ __('Edit') }}</a>
                 <button class="btn btn-primary {{$todo->completed ? 'btn-success' : 'btn-secondary' }}" wire:click="toggleComplete">
-                    {{ $todo->completed ? 'Completed' : 'Incomplete' }}
+                    {{ $todo->completed ? __('Completed') : __('Incomplete') }}
                 </button>
-                <button class="btn btn-error" wire:click="delete" wire:confirm="Are you sure you want to delete this todo?">
-                    Delete
+                <button class="btn btn-error" wire:click="delete" wire:confirm="{{ __('Are you sure you want to delete this todo?') }}">
+                    {{ __('Delete') }}
                 </button>
             </div>
         </h3>

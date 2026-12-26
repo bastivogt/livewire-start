@@ -2,9 +2,12 @@
 
 use Livewire\Component;
 use App\Models\Todo;
+use App\Concerns\InteractsWithFlashMessages;
 
 new class extends Component
 {
+    use InteractsWithFlashMessages;
+
     public string $title;
     public string $description;
     public bool $completed = false;  
@@ -38,7 +41,8 @@ new class extends Component
             'completed' => $this->completed,
         ]);
         //$this->dispatch('flash-message', message: ['type' => 'success', 'text' => 'Todo updated successfully.']);
-        $this->dispatch('flash-message', message: ['type' => 'success', 'text' => 'Todo updated successfully.']);
+        //$this->dispatch('flash-message', message: ['type' => 'success', 'text' => 'Todo updated successfully.']);
+        $this->flashMessage('success', __('Todo updated successfully.'), redirect: true);
         return $this->redirectRoute('todos.index', navigate: true);
     }
 
@@ -50,12 +54,12 @@ new class extends Component
 ?>
 <div>  
     <x-layouts.base-layout>
-        <x-card title="Update Todo" class="mb-4">
+        <x-card title="{{ __('Update Todo') }}" class="mb-4">
             <form wire:submit.prevent="submit">
                 <x-todos.todo-form-fields />
-                <button type="submit" class="btn btn-primary">Update Todo</button>
+                <button type="submit" class="btn btn-primary">{{ __('Update Todo') }}</button>
             </form>
         </x-card>
-        <a class="link" href="{{ route('todos.index') }}" wire:navigate>Back to Todos</a>
+        <a class="link" href="{{ route('todos.index') }}" wire:navigate>{{ __('Back to Todos') }}</a>
     </x-layouts.base-layout>
 </div>

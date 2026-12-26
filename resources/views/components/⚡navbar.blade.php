@@ -1,13 +1,16 @@
 <?php
 
 use Livewire\Component;
+use App\Concerns\InteractsWithFlashMessages;
 
 new class extends Component
 {
+    use InteractsWithFlashMessages;
+
     public function logout()
     {
         auth()->logout();
-        session()->flash('success', 'You have been logged out.');
+        $this->flashMessage('success', __('You have been logged out.'), redirect: true);
         return $this->redirectRoute('auth.login', navigate: true);
     }
 };
@@ -15,17 +18,17 @@ new class extends Component
 
 <div class="navbar bg-base-300 shadow-sm items-center">
   <div class="flex flex-1 items-center">
-    <a class="btn btn-ghost text-xl" href="{{ route('todos.index') }}" wire:navigate>daisyUI</a>
+    <a class="btn btn-ghost text-xl" href="{{ route('todos.index') }}" wire:navigate>{{ config('app.name') }}</a>
   </div>
   <div class="flex-none">
     <ul class="menu menu-horizontal items-center px-1">
         <li class="flex items-center"><livewire:theme-switcher /></li>
         @guest
-            <li><a href="{{ route('auth.login') }}" wire:navigate>Login</a></li>    
+            <li><a href="{{ route('auth.login') }}" wire:navigate>{{ __('Login') }}</a></li>    
         @endguest
         @auth
-            <li><a href="#">Hello, {{ auth()->user()->name }}!</a></li>
-            <li><a href="#" wire:click.prevent="logout">Logout</a></li>
+            <li><a href="#">{{ __('Hello, :name!', ['name' => auth()->user()->name]) }}</a></li>
+            <li><a href="#" wire:click.prevent="logout">{{ __('Logout') }}</a></li>
         @endauth
         
     </ul>

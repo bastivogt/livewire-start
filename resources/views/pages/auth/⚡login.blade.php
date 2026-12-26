@@ -16,31 +16,31 @@ new #[Title("Login")] class extends Component
         ]);
 
         if (!auth()->attempt(['email' => $this->email, 'password' => $this->password])) {
-            session()->flash('error', 'Invalid credentials.');
+            session()->flash('error', __('Invalid credentials.'));
             $this->reset('password');
             return;
         }
-        session()->flash('success', 'You have successfully logged in.');
+        session()->flash('success', __('You have successfully logged in.'));
         return $this->redirectRoute('todos.index', navigate: true);
     }
 }
 ?>
 
-<livewire:live-layout>
-    <x-card title="Login" class="max-w-md mb-4">
+<x-layouts.base-layout>
+    <x-card title="{{ __('Login') }}" class="max-w-md mb-4">
         <form wire:submit.prevent="login">
             <div class="mb-4">
-                <label for="email">Email</label>
+                <label for="email">{{ __('Email') }}</label>
                 <input type="email" class="input w-full" id="email" wire:model="email" required>
             </div>
             <div class="mb-4">
-                <label for="password">Password</label>
+                <label for="password">{{ __('Password') }}</label>
                 <input type="password" class="input w-full" id="password" wire:model="password" required>
             </div>
-            <button class="btn btn-primary" type="submit">Login</button>
+            <button class="btn btn-primary" type="submit">{{ __('Login') }}</button>
         </form>
     </x-card>
     <div class="max-w-md mx-auto">
-        <a class="link" href="{{ route('auth.register') }}" wire:navigate>Register</a>
+        <a class="link" href="{{ route('auth.register') }}" wire:navigate>{{ __('Register') }}</a>
     </div>
-</livewire:live-layout>
+</x-layouts.base-layout>
