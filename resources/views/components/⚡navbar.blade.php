@@ -10,6 +10,8 @@ new class extends Component
     public function logout()
     {
         auth()->logout();
+        session()->invalidate();
+        session()->regenerateToken();
         $this->flashMessage('success', __('You have been logged out.'), redirect: true);
         return $this->redirectRoute('auth.login', navigate: true);
     }
