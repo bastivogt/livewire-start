@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Session;
 
 //Route::view('/', 'welcome')->name('home');
 Route::get('/', function () {
@@ -16,6 +17,16 @@ Route::middleware('auth')->group(function () {
     Route::livewire('/todos/update/{todo}', 'pages::todos.update')->name('todos.update');
     Route::livewire('/todos/show/{todo}', 'pages::todos.show')->name('todos.show');
 }); 
+
+Route::get('/language/{locale}', function (string $locale) {
+    if (in_array($locale, ['en', 'de'])) {
+        Session::put('locale', $locale);
+    }
+
+    return back();
+})->name('language.switch');
+
+
 
 
    

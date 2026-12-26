@@ -37,8 +37,8 @@ new #[Title('Todos')] class extends Component
 
 <div>
     <x-layouts.base-layout> 
-        <a class="btn btn-success mb-10 btn-xl" href="{{ route('todos.create') }}" wire:navigate>Create Todo</a>
-        <h1>Todos</h1>
+        <a class="btn btn-success mb-10 btn-xl" href="{{ route('todos.create') }}" wire:navigate>{{ __('Create Todo') }}</a>
+        <h1>{{ __('Todos') }}</h1>
         @if(!$todos->isEmpty())
             <ul>
                 @foreach($todos as $todo)
@@ -46,7 +46,7 @@ new #[Title('Todos')] class extends Component
                 @endforeach
             </ul>
         @else
-            <p>No todos found.</p>
+            <p>{{ __('No todos found.') }}</p>
         @endif
 
     </x-layouts.base-layout>

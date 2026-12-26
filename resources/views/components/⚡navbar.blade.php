@@ -30,6 +30,24 @@ new class extends Component
             <li><a href="#">{{ __('Hello, :name!', ['name' => auth()->user()->name]) }}</a></li>
             <li><a href="#" wire:click.prevent="logout">{{ __('Logout') }}</a></li>
         @endauth
+
+        <li>
+          <details>
+            <summary>{{ __('Language') }}</summary>
+            <ul class="bg-base-200 rounded-t-none p-2">
+              <li>
+                <a href="{{ route('language.switch', 'en') }}" class="{{ app()->getLocale() === 'en' ? 'font-bold' : '' }}" wire:navigate>
+                  {{ __('English') }}
+                </a>
+              </li>
+              <li>
+                <a href="{{ route('language.switch', 'de') }}" class="{{ app()->getLocale() === 'de' ? 'font-bold' : '' }}" wire:navigate>
+                  {{ __('German') }}
+                </a>
+              </li>
+            </ul>
+          </details>
+        </li> 
         
     </ul>
   </div>
